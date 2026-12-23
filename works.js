@@ -304,9 +304,6 @@ window.REEL = [
   ["Concordia", "234929941"],
   ["L'Oréal 2", "234922701"],
   ["Brown & Brown", "233469608"],
-  ["Porsche Test Center 1", "110893889"],
-  ["Porsche Test Center 2", "110893891"],
-  ["Porsche Test Center 3", "110893890"],
   ["Medidata Product Launch", "82456424"],
   ["Bridgestone", "81552586"],
   ["American Eagle", "74219729"],
@@ -325,7 +322,7 @@ window.REEL = [
 ];
 
 /* Clients kept on the client wall without a project tile (images pulled until better ones exist). */
-window.CLIENTS = [
+window.CLIENTS = ["Porsche", 
   "Legend Biotech",
   "Boston Scientific",
   "Amazon",

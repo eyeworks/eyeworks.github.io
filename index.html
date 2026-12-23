@@ -7,7 +7,14 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Avalon Eyeworks: set and stage design for corporate live events and television.">
 <meta property="og:title" content="Avalon Eyeworks">
-<meta property="og:image" content="icons/og-image-1200x630.png">
+<meta property="og:description" content="Set and stage design for corporate live events and television.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.avaloneyeworks.com/">
+<meta property="og:image" content="https://www.avaloneyeworks.com/icons/og-image-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Avalon Eyeworks logo">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -51,8 +58,10 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 nav.main{display:flex;gap:28px}
 nav.main a{font:600 12px/1 var(--display);font-stretch:118%;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--spill);padding-block:8px;transition:color .2s}
 nav.main a:hover{color:var(--key)}
-@media (max-width:640px){nav.main{gap:16px} nav.main a{letter-spacing:.1em;font-size:11px} .logo svg{height:36px}}
-@media (max-width:420px){nav.main a[href="#reel"]{display:none}}
+@media (max-width:700px){nav.main{gap:16px} nav.main a{letter-spacing:.1em;font-size:11px} .logo svg{height:36px}}
+@media (max-width:560px){nav.main a[href="#reel"]{display:none}}
+@media (max-width:420px){header.top .wrap{gap:12px} nav.main{gap:12px} nav.main a{letter-spacing:.04em} .logo svg{height:32px}}
+@media (max-width:359px){header.top .wrap{gap:10px} nav.main{gap:8px} nav.main a{letter-spacing:.02em;font-size:10px} .logo svg{height:28px}}
 
 /* hero */
 .hero{position:relative;background:#000;overflow:hidden;aspect-ratio:16/9;max-height:84vh;width:100%}
@@ -94,6 +103,7 @@ nav.main a:hover{color:var(--key)}
 .label h2{margin:0;font:800 clamp(28px,4.6vw,64px)/.95 var(--display);font-stretch:125%;text-transform:uppercase;letter-spacing:-.01em;text-wrap:balance}
 .label .dots{flex:1;height:8px;background-image:radial-gradient(circle,var(--rig) 1.6px,transparent 2px);background-size:9px 8px;min-width:40px}
 .label .aside{font:600 12px/1 var(--display);font-stretch:118%;letter-spacing:.14em;text-transform:uppercase;color:var(--spill);white-space:nowrap}
+@media (max-width:480px){.label{flex-wrap:wrap;row-gap:12px}}
 
 /* work controls */
 section{scroll-margin-top:80px}
@@ -199,6 +209,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 .strip button img{width:100%;height:100%;object-fit:cover;display:block}
 .strip button[aria-current="true"]{opacity:1;outline:2px solid var(--tungsten)}
 .strip button:hover{opacity:.85}
+
+/* reel player: Vimeo videos play here instead of on vimeo.com */
+.stage iframe{width:100%;height:100%;border:0;display:block;background:#000;color-scheme:light}
+.reelnav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(16px,env(safe-area-inset-left,0px)) 18px}
+.reelnav a{color:var(--spill);font-size:13px}
+.reelnav a:hover{color:var(--key)}
 </style>
 </head>
 <body>
@@ -216,7 +232,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 
 <main id="top">
   <div class="hero" id="hero">
-    <video id="heroVid" src="video/sizzle-hero.mp4?v=202611140140" poster="video/sizzle-poster.jpg?v=202611092015" autoplay muted playsinline preload="auto" disablepictureinpicture aria-label="Avalon Eyeworks sizzle reel"></video>
+    <video id="heroVid" autoplay muted playsinline preload="auto" disablepictureinpicture aria-label="Avalon Eyeworks sizzle reel">
+      <source src="video/sizzle-hero-phone.mp4?v=202612231400" type="video/mp4" media="(max-width:700px)">
+      <source src="video/sizzle-hero.mp4?v=202612231400" type="video/mp4">
+    </video>
     <a class="more" id="heroMore" href="#work" aria-label="Scroll down to the work"><span>Work</span><svg viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l11 10L24 2"/></svg></a>
   </div>
 
@@ -252,7 +271,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   </section>
 
   <section id="reel" class="wrap" aria-labelledby="reelH">
-    <div class="label"><h2 id="reelH">Previz Reel</h2><div class="dots"></div><div class="aside">Animations on Vimeo</div></div>
+    <div class="label"><h2 id="reelH">Previz Reel</h2><div class="dots"></div><div class="aside">Animations</div></div>
     <ol class="reel" id="reelList"></ol>
   </section>
 
@@ -280,8 +299,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   <div class="strip" id="vStrip"></div>
 </div>
 
+<div class="viewer" id="player" hidden role="dialog" aria-modal="true" aria-labelledby="pTitle">
+  <div class="bar"><b id="pTitle"></b><div style="display:flex;align-items:center"><span class="count" id="pCount"></span><button class="x" type="button" id="pClose" aria-label="Close video"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 1l12 12M13 1L1 13"/></svg></button></div></div>
+  <div class="stage" id="pStage"></div>
+  <div class="reelnav"><button class="chip" type="button" id="pPrev">Previous</button><a id="pLink" target="_blank" rel="noopener">Trouble playing? Open on Vimeo</a><button class="chip" type="button" id="pNext">Next</button></div>
+</div>
+
 <script src="logos.js?v=202611231020"></script>
-<script src="works.js?v=202611100540"></script>
+<script src="works.js?v=202612231300"></script>
 <script>
 (function(){
 const W = window.WORKS || [], R = window.REEL || [];
@@ -296,7 +321,8 @@ $('#logoH').innerHTML = LOGO_H; $('#lockup').innerHTML = LOGO_STACK;
 /* hero video: autoplays muted, plays once, then holds on its last frame */
 const hv = $('#heroVid');
 hv.muted = true; hv.defaultMuted = true;
-const tryPlay = () => { const p = hv.play(); if (p && p.catch) p.catch(() => {}); };
+/* if the browser blocks autoplay (e.g. phone low-power mode), show the logo instead of a black frame */
+const tryPlay = () => { const p = hv.play(); if (p && p.catch) p.catch(e => { if (e.name === 'NotAllowedError') hv.poster = 'video/sizzle-poster.jpg?v=202612231400'; }); };
 {
   tryPlay();
   hv.addEventListener('canplay', () => { if (hv.paused && !hv.ended) tryPlay(); }, {once: true});
@@ -344,7 +370,29 @@ if (!reduce && wallLis.length){
 } else wallLis.forEach((l, k) => { if (k % 4 === 0) l.classList.add('lit'); });
 
 /* reel */
-$('#reelList').innerHTML = R.map(([t, id]) => `<li><a href="https://vimeo.com/${encodeURIComponent(id)}" target="_blank" rel="noopener"><span>${esc(t)}</span><i>Watch →</i></a></li>`).join('');
+$('#reelList').innerHTML = R.map(([t, id], k) => `<li><a data-k="${k}" href="https://vimeo.com/${encodeURIComponent(id)}" target="_blank" rel="noopener"><span>${esc(t)}</span><i>Watch →</i></a></li>`).join('');
+
+/* reel player: plays in a window on this page; when a video ends it closes back to the list */
+let pi = -1, pFrame = null, pFocus = null;
+const VIMEO = 'https://player.vimeo.com';
+function playReel(k){ pi = (k + R.length) % R.length; const [t, id] = R[pi];
+  $('#pTitle').textContent = t; $('#pCount').textContent = (pi + 1) + ' / ' + R.length;
+  $('#pLink').href = 'https://vimeo.com/' + encodeURIComponent(id);
+  pFrame = document.createElement('iframe'); pFrame.title = t + ' video';
+  pFrame.allow = 'autoplay; fullscreen; picture-in-picture'; pFrame.allowFullscreen = true;
+  pFrame.src = VIMEO + '/video/' + encodeURIComponent(id) + '?autoplay=1&title=0&byline=0&portrait=0&dnt=1';
+  $('#pStage').replaceChildren(pFrame); }
+function openPlayer(k){ pFocus = document.activeElement; $('#player').hidden = false; document.body.style.overflow = 'hidden'; hv.pause(); playReel(k); $('#pClose').focus(); }
+function closePlayer(){ if (pi < 0) return; if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  $('#player').hidden = true; $('#pStage').replaceChildren(); pFrame = null; pi = -1; document.body.style.overflow = '';
+  if (pFocus) pFocus.focus({preventScroll: true}); }
+$('#reelList').onclick = e => { const a = e.target.closest('a[data-k]'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); openPlayer(+a.dataset.k); };
+$('#pPrev').onclick = () => playReel(pi - 1); $('#pNext').onclick = () => playReel(pi + 1); $('#pClose').onclick = closePlayer;
+document.addEventListener('keydown', e => { if (pi >= 0 && e.key === 'Escape') closePlayer(); });
+addEventListener('message', e => { if (!pFrame || e.origin !== VIMEO || e.source !== pFrame.contentWindow) return;
+  let d = e.data; if (typeof d === 'string'){ try { d = JSON.parse(d); } catch(_){ return; } }
+  if (d.event === 'ready') pFrame.contentWindow.postMessage({method: 'addEventListener', value: 'ended'}, VIMEO);
+  else if (d.event === 'ended') closePlayer(); });
 
 /* copy email */
 $('#copy').onclick = async () => { const t = $('#addr').textContent; try { await navigator.clipboard.writeText(t); $('#copy').textContent = 'Copied'; } catch(e){ const r = document.createRange(); r.selectNodeContents($('#addr')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $('#copy').textContent = 'Selected'; } setTimeout(() => $('#copy').textContent = 'Copy', 1800); };
