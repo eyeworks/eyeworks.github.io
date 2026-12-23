@@ -4,7 +4,8 @@
    cat is "Corporate" or "Broadcast & entertainment".
    w and h are the full image's pixel size (keeps the grid steady while loading).
    hero: true puts that project's first image in the rotating banner at the top.
-   ADD A REEL VIDEO: add ["Title", "vimeo id"] to REEL. */
+   ADD A REEL VIDEO: add ["Title", "vimeo id"] to REEL, or put an .mp4 (under 100 MB)
+   in reel/ and add ["Title", "reel/file.mp4"]. Files on the site look cleaner than Vimeo. */
 window.WORKS = [
   {title: "LIV Golf", type: "Launch", cat: "Corporate", hero: true, images: [
     {src: "images/livgolf-launch.webp", thumb: "thumbs/livgolf-launch.webp", w: 2500, h: 1250},
@@ -283,7 +284,7 @@ window.REEL = [
   ["ADP SLM25", "1210906783"],
   ["Sage Transform", "741721346"],
   ["J&J", "698452924"],
-  ["Walmart", "698452429"],
+  ["Walmart", "reel/walmart-2019.mp4"],
   ["BMW / MINI", "698452262"],
   ["Nuance", "698451883"],
   ["ADP PC20", "698417914"],
@@ -291,6 +292,7 @@ window.REEL = [
   ["Vista 1", "698414140"],
   ["Vista 2", "698413967"],
   ["LIV Golf", "698413430"],
+  ["L'Oréal 2022", "reel/loreal-2022.mp4"],
   ["L'Oréal Meeting", "530096718"],
   ["Subway", "435858105"],
   ["Sanofi Zynquista", "309238897"],
@@ -299,7 +301,7 @@ window.REEL = [
   ["Walmart 2", "251613022"],
   ["Sanofi", "251612773"],
   ["Sanofi Leadership Meeting", "249655250"],
-  ["A&E Upfront", "234995821"],
+  ["A&E Upfront", "reel/ae-upfront-2015.mp4"],
   ["Bridgestone Dealers", "234991373"],
   ["Concordia", "234929941"],
   ["L'Oréal 2", "234922701"],

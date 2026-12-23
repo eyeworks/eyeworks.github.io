@@ -210,7 +210,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 .strip button[aria-current="true"]{opacity:1;outline:2px solid var(--tungsten)}
 .strip button:hover{opacity:.85}
 
-/* reel player: Vimeo videos play here instead of on vimeo.com */
+/* reel player: Vimeo and self-hosted videos play here, on the page */
+/* videos hosted here are never blown up past 1.5x their real size, so small ones stay crisp */
+#pStage{grid-template-rows:minmax(0,1fr)}
+.stage video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
 .stage iframe{width:100%;height:100%;border:0;display:block;background:#000;color-scheme:light}
 .reelnav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(16px,env(safe-area-inset-left,0px)) 18px}
 .reelnav a{color:var(--spill);font-size:13px}
@@ -306,7 +309,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 </div>
 
 <script src="logos.js?v=202611231020"></script>
-<script src="works.js?v=202612231300"></script>
+<script src="works.js?v=202612231600"></script>
 <script>
 (function(){
 const W = window.WORKS || [], R = window.REEL || [];
@@ -370,14 +373,18 @@ if (!reduce && wallLis.length){
 } else wallLis.forEach((l, k) => { if (k % 4 === 0) l.classList.add('lit'); });
 
 /* reel */
-$('#reelList').innerHTML = R.map(([t, id], k) => `<li><a data-k="${k}" href="https://vimeo.com/${encodeURIComponent(id)}" target="_blank" rel="noopener"><span>${esc(t)}</span><i>Watch →</i></a></li>`).join('');
+const hosted = id => /\.mp4$/i.test(id), reelUrl = id => hosted(id) ? id : 'https://vimeo.com/' + encodeURIComponent(id);
+$('#reelList').innerHTML = R.map(([t, id], k) => `<li><a data-k="${k}" href="${esc(reelUrl(id))}" target="_blank" rel="noopener"><span>${esc(t)}</span><i>Watch →</i></a></li>`).join('');
 
 /* reel player: plays in a window on this page; when a video ends it closes back to the list */
 let pi = -1, pFrame = null, pFocus = null;
 const VIMEO = 'https://player.vimeo.com';
 function playReel(k){ pi = (k + R.length) % R.length; const [t, id] = R[pi];
   $('#pTitle').textContent = t; $('#pCount').textContent = (pi + 1) + ' / ' + R.length;
-  $('#pLink').href = 'https://vimeo.com/' + encodeURIComponent(id);
+  $('#pLink').href = reelUrl(id); $('#pLink').textContent = 'Trouble playing? Open ' + (hosted(id) ? 'the video' : 'on Vimeo');
+  if (hosted(id)){ pFrame = null; const v = document.createElement('video'); v.controls = v.autoplay = v.playsInline = true; v.src = id; v.setAttribute('aria-label', t + ' video');
+    v.onloadedmetadata = () => { v.style.maxWidth = v.videoWidth * 1.5 + 'px'; v.style.maxHeight = v.videoHeight * 1.5 + 'px'; };
+    v.onended = closePlayer; $('#pStage').replaceChildren(v); v.play().catch(() => {}); return; }
   pFrame = document.createElement('iframe'); pFrame.title = t + ' video';
   pFrame.allow = 'autoplay; fullscreen; picture-in-picture'; pFrame.allowFullscreen = true;
   pFrame.src = VIMEO + '/video/' + encodeURIComponent(id) + '?autoplay=1&title=0&byline=0&portrait=0&dnt=1';
