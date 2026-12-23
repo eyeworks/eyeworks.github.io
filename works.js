@@ -82,11 +82,10 @@ window.WORKS = [
     {src: "images/corcept-forward-overhead.webp", thumb: "thumbs/corcept-forward-overhead.webp", w: 2500, h: 1564},
   ]},
   {title: "Sanofi Regeneron", type: "Exhibit environment", cat: "Corporate", images: [
-    {src: "images/regenron-real-photo.webp", thumb: "thumbs/regenron-real-photo.webp", w: 2500, h: 1037},
+    {src: "images/sanofi-regeneron-science-detaill.webp", thumb: "thumbs/sanofi-regeneron-science-detaill.webp", w: 2250, h: 1313},
     {src: "images/sanofi-regeneron-isoview.webp", thumb: "thumbs/sanofi-regeneron-isoview.webp", w: 2250, h: 1304},
     {src: "images/sanofi-regeneron-isoview-reverse-all.webp", thumb: "thumbs/sanofi-regeneron-isoview-reverse-all.webp", w: 2250, h: 1313},
     {src: "images/sanofi-regeneron-patient-detaill.webp", thumb: "thumbs/sanofi-regeneron-patient-detaill.webp", w: 2250, h: 1313},
-    {src: "images/sanofi-regeneron-science-detaill.webp", thumb: "thumbs/sanofi-regeneron-science-detaill.webp", w: 2250, h: 1313},
   ]},
   {title: "Sanofi", type: "Launch", cat: "Corporate", images: [
     {src: "images/01d41d41099783-5798c376af929.webp", thumb: "thumbs/01d41d41099783-5798c376af929.webp", w: 1920, h: 762},
@@ -198,6 +197,7 @@ window.WORKS = [
     {src: "images/bread-hof-2.webp", thumb: "thumbs/bread-hof-2.webp", w: 1920, h: 815},
   ]},
   {title: "Alora", type: "General session", cat: "Corporate", images: [
+    {src: "images/alora-rise-as-one.webp", thumb: "thumbs/alora-rise-as-one.webp", w: 2500, h: 1037},
     {src: "images/alora-option1-cam1-wash2.webp", thumb: "thumbs/alora-option1-cam1-wash2.webp", w: 2500, h: 1250},
     {src: "images/alora-option1-cam2.webp", thumb: "thumbs/alora-option1-cam2.webp", w: 2500, h: 1250},
   ]},
