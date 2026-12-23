@@ -233,8 +233,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 <main id="top">
   <div class="hero" id="hero">
     <video id="heroVid" autoplay muted playsinline preload="auto" disablepictureinpicture aria-label="Avalon Eyeworks sizzle reel">
-      <source src="video/sizzle-hero-phone.mp4?v=202612231400" type="video/mp4" media="(max-width:700px)">
-      <source src="video/sizzle-hero.mp4?v=202612231400" type="video/mp4">
+      <source src="video/sizzle-hero-phone.mp4?v=202612231500" type="video/mp4" media="(max-width:700px)">
+      <source src="video/sizzle-hero.mp4?v=202612231500" type="video/mp4">
     </video>
     <a class="more" id="heroMore" href="#work" aria-label="Scroll down to the work"><span>Work</span><svg viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l11 10L24 2"/></svg></a>
   </div>
@@ -322,7 +322,7 @@ $('#logoH').innerHTML = LOGO_H; $('#lockup').innerHTML = LOGO_STACK;
 const hv = $('#heroVid');
 hv.muted = true; hv.defaultMuted = true;
 /* if the browser blocks autoplay (e.g. phone low-power mode), show the logo instead of a black frame */
-const tryPlay = () => { const p = hv.play(); if (p && p.catch) p.catch(e => { if (e.name === 'NotAllowedError') hv.poster = 'video/sizzle-poster.jpg?v=202612231400'; }); };
+const tryPlay = () => { const p = hv.play(); if (p && p.catch) p.catch(e => { if (e.name === 'NotAllowedError') hv.poster = 'video/sizzle-poster.jpg?v=202612231500'; }); };
 {
   tryPlay();
   hv.addEventListener('canplay', () => { if (hv.paused && !hv.ended) tryPlay(); }, {once: true});
