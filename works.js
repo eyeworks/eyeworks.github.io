@@ -124,7 +124,6 @@ window.WORKS = [
     {src: "images/adp-pc-26.webp", thumb: "thumbs/adp-pc-26.webp", w: 2500, h: 1250},
     {src: "images/adp-25.webp", thumb: "thumbs/adp-25.webp", w: 2500, h: 1408},
     {src: "images/adp3.webp", thumb: "thumbs/adp3.webp", w: 2500, h: 1250},
-    {src: "images/adp5.webp", thumb: "thumbs/adp5.webp", w: 2500, h: 1250},
     {src: "images/adp-pc23-dublin-1.webp", thumb: "thumbs/adp-pc23-dublin-1.webp", w: 2500, h: 1250},
     {src: "images/adp-pc23-dublin-1gold.webp", thumb: "thumbs/adp-pc23-dublin-1gold.webp", w: 2500, h: 1250},
     {src: "images/adp0.webp", thumb: "thumbs/adp0.webp", w: 2500, h: 1250},
@@ -136,6 +135,8 @@ window.WORKS = [
     {src: "images/adpromecontempoparty.webp", thumb: "thumbs/adpromecontempoparty.webp", w: 2500, h: 1000},
     {src: "images/adpromecontemposo.webp", thumb: "thumbs/adpromecontemposo.webp", w: 2500, h: 1000},
     {src: "images/adpromeglamoclose.webp", thumb: "thumbs/adpromeglamoclose.webp", w: 2500, h: 1000},
+    {src: "images/adpromeglamobanquet.webp", thumb: "thumbs/adpromeglamobanquet.webp", w: 2000, h: 800},
+    {src: "images/adpromeclassicclose.webp", thumb: "thumbs/adpromeclassicclose.webp", w: 602, h: 241},
     {src: "images/adppc23-v5-cam1.webp", thumb: "thumbs/adppc23-v5-cam1.webp", w: 2500, h: 1218},
     {src: "images/adppc23-v5-cam2.webp", thumb: "thumbs/adppc23-v5-cam2.webp", w: 2500, h: 1249},
     {src: "images/adppc22-final-walkin.webp", thumb: "thumbs/adppc22-final-walkin.webp", w: 2500, h: 1031},
@@ -306,6 +307,7 @@ window.WORKS = [
 ];
 
 window.REEL = [
+  ["AI Box", "reel/ai-box.mp4"],
   ["Heisman 26", "1210893505"],
   ["Perdue SOTB 26", "1210894764"],
   ["Perdue Animal Health", "1210906038"],
