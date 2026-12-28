@@ -120,7 +120,7 @@ window.WORKS = [
     {src: "images/weworks-9.webp", thumb: "thumbs/weworks-9.webp", w: 2250, h: 938},
     {src: "images/weworks-10.webp", thumb: "thumbs/weworks-10.webp", w: 2250, h: 938},
   ]},
-  {title: "ADP President's Club", type: "Awards and general session", cat: "Corporate", images: [
+  {title: "ADP", type: "Awards and general session", cat: "Corporate", images: [
     {src: "images/adp-pc-26.webp", thumb: "thumbs/adp-pc-26.webp", w: 2500, h: 1250},
     {src: "images/adp-25.webp", thumb: "thumbs/adp-25.webp", w: 2500, h: 1408},
     {src: "images/adp3.webp", thumb: "thumbs/adp3.webp", w: 2500, h: 1250},
@@ -130,13 +130,6 @@ window.WORKS = [
     {src: "images/adppc.webp", thumb: "thumbs/adppc.webp", w: 2250, h: 572},
     {src: "images/adppc24-cruise-cam1-61124.webp", thumb: "thumbs/adppc24-cruise-cam1-61124.webp", w: 2500, h: 1429},
     {src: "images/adppc24-cruise-cam2-61124.webp", thumb: "thumbs/adppc24-cruise-cam2-61124.webp", w: 2500, h: 1379},
-    {src: "images/adpromecontempoclose.webp", thumb: "thumbs/adpromecontempoclose.webp", w: 2500, h: 1000},
-    {src: "images/adpromecontempobanquet.webp", thumb: "thumbs/adpromecontempobanquet.webp", w: 2500, h: 1000},
-    {src: "images/adpromecontempoparty.webp", thumb: "thumbs/adpromecontempoparty.webp", w: 2500, h: 1000},
-    {src: "images/adpromecontemposo.webp", thumb: "thumbs/adpromecontemposo.webp", w: 2500, h: 1000},
-    {src: "images/adpromeglamoclose.webp", thumb: "thumbs/adpromeglamoclose.webp", w: 2500, h: 1000},
-    {src: "images/adpromeglamobanquet.webp", thumb: "thumbs/adpromeglamobanquet.webp", w: 2000, h: 800},
-    {src: "images/adpromeclassicclose.webp", thumb: "thumbs/adpromeclassicclose.webp", w: 602, h: 241},
     {src: "images/adppc23-v5-cam1.webp", thumb: "thumbs/adppc23-v5-cam1.webp", w: 2500, h: 1218},
     {src: "images/adppc23-v5-cam2.webp", thumb: "thumbs/adppc23-v5-cam2.webp", w: 2500, h: 1249},
     {src: "images/adppc22-final-walkin.webp", thumb: "thumbs/adppc22-final-walkin.webp", w: 2500, h: 1031},
@@ -148,6 +141,15 @@ window.WORKS = [
     {src: "images/adppc23-v2-cam1wide.webp", thumb: "thumbs/adppc23-v2-cam1wide.webp", w: 2500, h: 757},
     {src: "images/adp-pc-whistler.webp", thumb: "thumbs/adp-pc-whistler.webp", w: 2500, h: 976},
     {src: "images/adp-pc-hawaii.webp", thumb: "thumbs/adp-pc-hawaii.webp", w: 2500, h: 1352},
+  ]},
+  {title: "ADP", type: "Awards and general session", cat: "Corporate", images: [
+    {src: "images/adpromecontempoclose.webp", thumb: "thumbs/adpromecontempoclose.webp", w: 2500, h: 1000},
+    {src: "images/adpromecontempobanquet.webp", thumb: "thumbs/adpromecontempobanquet.webp", w: 2500, h: 1000},
+    {src: "images/adpromecontempoparty.webp", thumb: "thumbs/adpromecontempoparty.webp", w: 2500, h: 1000},
+    {src: "images/adpromecontemposo.webp", thumb: "thumbs/adpromecontemposo.webp", w: 2500, h: 1000},
+    {src: "images/adpromeglamoclose.webp", thumb: "thumbs/adpromeglamoclose.webp", w: 2500, h: 1000},
+    {src: "images/adpromeglamobanquet.webp", thumb: "thumbs/adpromeglamobanquet.webp", w: 2000, h: 800},
+    {src: "images/adpromeclassicclose.webp", thumb: "thumbs/adpromeclassicclose.webp", w: 602, h: 241},
   ]},
   {title: "ADP Rethink", type: "General session", cat: "Corporate", images: [
     {src: "images/adprrethink.webp", thumb: "thumbs/adprrethink.webp", w: 2500, h: 1250},
